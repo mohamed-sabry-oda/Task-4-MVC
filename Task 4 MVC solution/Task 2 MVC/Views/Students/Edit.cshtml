@@ -1,0 +1,22 @@
+﻿@model StuDeptViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<form method="post" action="/Students/SaveEdit/@Model.Id">
+    <input type="hidden" name="Id" value="@Model.Id" class="form-control form" />
+<label>Name</label>    
+<input type="text" value="@Model.Name" name="Name" class="form-control"/>
+<label>Age</label>    
+<input type="text" value="@Model.Age" name="Age" class="form-control"/>
+<label> Name of Department</label>
+    <select id="DepartmentId" name="DepartmentId" class="form-control">
+@foreach(var item in Model.DeptList ){
+        <option value="@item.Id" >@item.Name</option>
+        }
+</select>
+<input type="submit" value="Save" class="btn btn-success mt-3"/>
+</form>
+
